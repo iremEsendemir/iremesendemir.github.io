@@ -133,12 +133,12 @@ export const projects: Project[] = [
     subtitle: 'Pull Request Intelligence for Software Maintenance',
     period: '2026 – 2027 · Bilkent CS491 · In progress',
     description:
-      'A pull request intelligence layer that combines deterministic change-impact analysis with repository history and AI-assisted review, so reviewers can see what changed, what may be affected, and where attention matters most.',
+      'A pull request review tool that combines deterministic change-impact analysis with repository history and AI-assisted review. Reviewers can see what changed, which code may be affected, and where to look first.',
     highlights: [
       'Won three awards at Ankara Startup Summit; currently in pilot at an airline and a bank.',
-      'Change impact made explicit: trace directly changed and potentially affected entities through a deterministic analysis layer.',
-      'Risk signals from repository history: churn, bug frequency, and co-change patterns.',
-      'AI review grounded in structured analysis rather than the diff alone; the final decision stays with the reviewer.',
+      'Traces directly changed and potentially affected entities with deterministic analysis.',
+      'Uses churn, bug frequency, and co-change patterns from the repository history as risk signals.',
+      'Gives the AI review the structured analysis along with the diff. The human reviewer makes the final decision.',
     ],
     stack: ['Change Impact Analysis', 'Repository Mining', 'LLM Review'],
     sketch: 'impact-graph',
@@ -152,9 +152,8 @@ export const projects: Project[] = [
     subtitle: 'AI-powered visual HTML editor',
     period: 'Mar 2025 – Sep 2025 · Amazon University Engagement Program',
     description:
-      'A full-stack editor that connects natural-language generation with a live canvas: generate an interface from a prompt, refine it conversationally, then edit visually or through code.',
+      'A full-stack editor for generating an interface from a prompt, refining it in chat, and then editing it on a live canvas or in code.',
     highlights: [
-      'Prompt-based generation with conversational follow-up modifications.',
       'Live preview and split code/preview editing with an element inspector and component palette.',
       'User-scoped projects with saved versions and chat history.',
       'Containerized FastAPI backend with Docker and GitHub Actions CI/CD.',
@@ -204,7 +203,7 @@ export const projects: Project[] = [
     icon: 'uart',
     subtitle: 'Serial communication',
     period: '',
-    description: 'A serial communication project based on the UART protocol.',
+    description: 'A UART module in SystemVerilog that lets two Basys3 boards send and receive data at the same time. Each board stores bytes in 4-byte FIFO buffers and shows them on its 7-segment display.',
     highlights: [],
     stack: [],
     links: [
@@ -241,7 +240,6 @@ export const education: Education[] = [
     degree: 'Erasmus exchange, Computer Science',
     period: 'Sep 2025 – Dec 2025',
     location: 'London',
-    note: 'One semester abroad through the Erasmus student exchange programme.',
   },
 ];
 
