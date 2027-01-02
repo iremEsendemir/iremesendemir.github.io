@@ -104,7 +104,7 @@ export const publications = [
     title: 'RPI-Zero: Zero-shot RNA-Protein Interaction Prediction',
     url: 'https://doi.org/10.64898/2026.11.04.764286',
     venue: 'RECOMB 2027',
-    status: 'Accepted',
+    status: 'Oral presentation',
     authors: ['K. Eren', 'E. İ. Esendemir', 'S. Shukueian-tabrizi', 'H. Hashemi-aghdam', 'A. E. Cicek'],
     me: 'E. İ. Esendemir',
     linkLabel: 'Preprint',
@@ -131,7 +131,7 @@ export const projects: Project[] = [
   {
     name: 'PRISM',
     subtitle: 'Pull Request Intelligence for Software Maintenance',
-    period: '2026 – 2027 · Bilkent CS491 · In progress',
+    period: '2026 – Present · Bilkent CS491',
     description:
       'A pull request review tool that combines deterministic change-impact analysis with repository history and AI-assisted review. Reviewers can see what changed, which code may be affected, and where to look first.',
     highlights: [
@@ -230,7 +230,7 @@ export const education: Education[] = [
     location: 'Ankara',
     facts: [
       { label: 'CGPA', value: '3.84/4.00' },
-      { label: 'Rank', value: '12 / 257' },
+      { label: 'Rank', value: '12 / 253' },
       { label: 'Standing', value: 'Top 5%' },
     ],
     note: 'Full comprehensive scholarship, awarded for ranking 344th among ~3.2 million candidates in the 2022 national university entrance exam (YKS).',

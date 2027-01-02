@@ -116,7 +116,7 @@ try {
   }
   assert.equal(await evaluate(`(${article('ProctorHub')}).querySelectorAll('img, [data-lightbox]').length`), 0);
   assert.equal(await evaluate(`(${article('CanvasPilot')}).querySelectorAll('img').length`), 2);
-  assert.ok(await evaluate(`(${article('PRISM')}).querySelector('header > p').textContent.includes('CS491 · In progress')`));
+  assert.ok(await evaluate(`(${article('PRISM')}).querySelector('header > p').textContent.includes('2026 – Present · Bilkent CS491')`));
   assert.equal(await evaluate('document.querySelectorAll("[data-project-status]").length'), 0);
   assert.ok(await evaluate('!document.querySelector("#projects").textContent.includes("Currently being developed")'));
   assert.equal(await evaluate(`(${article('PRISM')}).querySelector('li').textContent`), 'Won three awards at Ankara Startup Summit; currently in pilot at an airline and a bank.');
@@ -134,7 +134,7 @@ try {
     assert.equal(await evaluate(`document.querySelector('${section} a[href*="scholar.google.com"]').href`), 'https://scholar.google.com/citations?user=9JXLLIQAAAAJ&hl=en');
   }
   assert.equal(await evaluate('document.querySelector("#research article a").href'), 'https://doi.org/10.64898/2026.11.04.764286');
-  assert.ok(await evaluate('document.querySelector("#research article").textContent.includes("RECOMB 2027 · Accepted")'));
+  assert.ok(await evaluate('document.querySelector("#research article").textContent.includes("RECOMB 2027 · Oral presentation")'));
   assert.ok(await evaluate('document.querySelectorAll("#research article a").length === 1 && document.querySelector("#research article a").textContent.includes("Preprint")'));
   assert.equal(await evaluate('document.querySelector("#research article strong").textContent'), 'E. İ. Esendemir');
   assert.ok(await evaluate('document.querySelector("#research article").textContent.includes("I adapted and retrained five published methods")'));
