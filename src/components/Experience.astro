@@ -5,12 +5,12 @@ import Sketch from './Sketch.astro';
 import { experience } from '../data/profile';
 ---
 
-<Section id="experience" eyebrow="01" title="Experience">
+<Section id="experience" title="Experience">
   <ol class="timeline pl-8 space-y-14">
     {experience.map((job) => (
-      <li class="relative reveal">
+      <li class="relative">
         <span class="timeline-dot" aria-hidden="true"></span>
-        <div class="grid gap-6 lg:grid-cols-[1fr_minmax(0,1.3fr)] lg:gap-10">
+        <div class="split" style="--inset: 2rem">
           <div>
             <p class="font-mono text-xs text-ink-faint mb-2">{job.period} · {job.location}</p>
             <h3 class="text-2xl leading-tight">{job.company}</h3>

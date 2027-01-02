@@ -5,6 +5,7 @@ interface Props {
   layout?: 'featured' | 'grid';
 }
 const { images, layout = 'featured' } = Astro.props;
+const wide = (index: number) => layout === 'featured' && (index === 0 || images.length === 2);
 ---
 
 <div class={`grid items-start gap-4 ${layout === 'grid' ? 'sm:grid-cols-2' : 'grid-cols-2'}`}>
@@ -13,10 +14,17 @@ const { images, layout = 'featured' } = Astro.props;
       type="button"
       data-lightbox={image.full ?? image.src}
       data-alt={image.alt}
-      class={`window min-w-0 cursor-zoom-in text-left ${layout === 'featured' && (index === 0 || images.length === 2) ? 'col-span-2' : ''}`}
+      class={`window min-w-0 cursor-zoom-in text-left ${wide(index) ? 'col-span-2' : ''}`}
       aria-label={`View larger: ${image.alt}`}
     >
-      <div class="window-bar"><i></i><i></i><i></i><span class="ml-1 truncate">{image.title}</span></div>
+      <div class="window-bar">
+        <span class="truncate">{image.title}</span>
+        <span class="enlarge">
+          <svg width="14" height="14" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M7.5 1.5h3v3 M10.5 1.5L7 5 M4.5 10.5h-3v-3 M1.5 10.5L5 7" />
+          </svg>
+        </span>
+      </div>
       <img src={image.src} alt={image.alt} width={image.width} height={image.height} loading="lazy" decoding="async" class="block w-full h-auto" />
     </button>
   ))}

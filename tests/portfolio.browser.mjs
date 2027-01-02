@@ -88,6 +88,14 @@ try {
     'Added shard-skew analysis to identify uneven data distribution and recommend tenant isolation or shard splitting.',
   ]);
   assert.equal(await evaluate('document.querySelectorAll("#projects article").length'), 5);
+  assert.ok(await evaluate(`(() => {
+    const starts = [...document.querySelectorAll('.split > :last-child')].map(el => el.getBoundingClientRect().left);
+    return starts.length === 8 && Math.max(...starts) - Math.min(...starts) < 1;
+  })()`), 'Right columns start at the same position in every section');
+  assert.equal(await evaluate('document.querySelectorAll("#experience img").length'), 3);
+  assert.equal(await evaluate('document.querySelectorAll("#experience [data-lightbox]").length'), 3);
+  assert.equal(await evaluate('document.querySelectorAll("[data-lightbox] .enlarge").length'), 5, 'Every screenshot shows that it opens');
+  assert.equal(await evaluate('document.querySelectorAll("main .reveal:not(#top .reveal), .window-bar i").length'), 0);
   assert.equal(await evaluate('document.querySelectorAll("#projects article[data-project-size=compact]").length'), 2);
   for (const name of ['Recipeasy', 'UART']) {
     assert.equal(await evaluate(`(${article(name)}).dataset.projectSize`), 'compact');
@@ -164,6 +172,7 @@ try {
   await click('#experience [data-lightbox]');
   await waitFor('document.querySelector("#lightbox [data-img]").naturalWidth > 0');
   assert.equal(await evaluate('document.querySelector("#lightbox").open'), true);
+  assert.ok(await evaluate(`document.querySelector('#lightbox [data-close]').getBoundingClientRect().bottom <= document.querySelector('#lightbox [data-img]').getBoundingClientRect().top + 1`), 'Close button does not cover the screenshot');
   await click('#lightbox [data-close]');
   await evaluate('document.querySelector("#projects").scrollIntoView()');
   await delay(150);

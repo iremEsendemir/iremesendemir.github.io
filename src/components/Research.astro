@@ -4,8 +4,8 @@ import RnaSketch from './RnaSketch.astro';
 import { publications, research } from '../data/profile';
 ---
 
-<Section id="research" eyebrow="02" title="Research">
-  <div class="card reveal p-6 sm:p-8 grid gap-6 lg:grid-cols-[1fr_minmax(0,1.3fr)] lg:gap-10">
+<Section id="research" title="Research">
+  <div class="split">
     <div>
       <p class="font-mono text-xs text-ink-faint mb-2">{research.period}</p>
       <h3 class="text-2xl leading-tight"><a href={research.url} class="link" target="_blank" rel="noopener">{research.lab}</a></h3>
@@ -16,7 +16,7 @@ import { publications, research } from '../data/profile';
     <div class="space-y-6">
       {publications.map((p) => (
         <article>
-          <h3 class="text-2xl leading-tight">{p.title.split(' ').map((w, i) => <>{i > 0 && ' '}<span class="whitespace-nowrap">{w}</span></>)}</h3>
+          <h3 class="text-3xl sm:text-[2rem] leading-tight">{p.title.split(' ').map((w, i) => <>{i > 0 && ' '}<span class="whitespace-nowrap">{w}</span></>)}</h3>
           <p class="text-ink-soft mt-3 leading-relaxed">
             {p.authors.map((a, i) => <>{i > 0 && ', '}{a === p.me ? <strong class="whitespace-nowrap font-semibold text-ink">{a}</strong> : <span class="whitespace-nowrap">{a}</span>}</>)}
           </p>

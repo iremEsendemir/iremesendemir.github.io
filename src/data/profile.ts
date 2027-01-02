@@ -44,8 +44,8 @@ export const experience: Experience[] = [
     sketch: 'shards',
     images: [
       { src: '/images/projects/citus-shards.jpg', full: '/images/projects/citus-shards-full.jpg', width: 1000, height: 564, title: 'Shard analysis', alt: 'Shard analysis panel showing tenant distribution across nodes and a tenant isolation recommendation with generated SQL' },
-      { src: '/images/projects/citus-dashboard.jpg', full: '/images/projects/citus-dashboard-full.jpg', width: 1000, height: 568, title: 'Cluster overview', alt: 'Elastic Cluster Management dashboard showing connection endpoints and node management' },
-      { src: '/images/projects/citus-tables.jpg', full: '/images/projects/citus-tables-full.jpg', width: 1000, height: 586, title: 'Table management', alt: 'Table management view listing distributed and reference tables with shard counts' },
+      { src: '/images/projects/citus-dashboard.jpg', full: '/images/projects/citus-dashboard-full.jpg', width: 1000, height: 568, title: 'Overview', alt: 'Elastic Cluster Management dashboard showing connection endpoints and node management' },
+      { src: '/images/projects/citus-tables.jpg', full: '/images/projects/citus-tables-full.jpg', width: 1000, height: 586, title: 'Tables', alt: 'Table management view listing distributed and reference tables with shard counts' },
     ],
   },
   {
