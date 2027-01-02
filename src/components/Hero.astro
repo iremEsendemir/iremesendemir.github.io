@@ -11,10 +11,11 @@ import { profile } from '../data/profile';
       </h1>
       <p class="mt-5 text-lg sm:text-xl text-ink-soft max-w-xl">{profile.tagline}.</p>
       <p class="mt-4 text-base sm:text-lg text-ink-soft max-w-xl leading-relaxed">{profile.intro}</p>
-      <div class="mt-8 flex flex-wrap items-center gap-3 text-sm">
-        <a href={profile.links.github} class="link text-ink-soft" target="_blank" rel="noopener">GitHub</a>
-        <a href={profile.links.linkedin} class="link text-ink-soft" target="_blank" rel="noopener">LinkedIn</a>
-        <a href={`mailto:${profile.email}`} class="link text-ink-soft">Email</a>
+      <div class="mt-5 flex flex-wrap items-center gap-x-4 text-sm">
+        <a href={profile.links.github} class="link tap text-ink-soft" target="_blank" rel="noopener">GitHub</a>
+        <a href={profile.links.linkedin} class="link tap text-ink-soft" target="_blank" rel="noopener">LinkedIn</a>
+        <a href={profile.links.scholar} class="link tap text-ink-soft" target="_blank" rel="noopener">Google Scholar</a>
+        <a href={`mailto:${profile.email}`} class="link tap text-ink-soft">Email</a>
       </div>
     </div>
     <div class="reveal justify-self-center md:justify-self-end">

@@ -111,18 +111,25 @@ try {
   assert.ok(await evaluate(`(${article('PRISM')}).querySelector('header > p').textContent.includes('CS491 · In progress')`));
   assert.equal(await evaluate('document.querySelectorAll("[data-project-status]").length'), 0);
   assert.ok(await evaluate('!document.querySelector("#projects").textContent.includes("Currently being developed")'));
+  assert.equal(await evaluate(`(${article('PRISM')}).querySelector('li').textContent`), 'Won three awards at Ankara Startup Summit; currently in pilot at an airline and a bank.');
+  assert.ok(await evaluate('document.querySelector("#top .eyebrow").textContent === "Ankara, Türkiye"'));
+  assert.ok(await evaluate('document.querySelector("#awards li").textContent.includes("PRISM – three awards")'));
+  assert.equal(await evaluate('getComputedStyle(document.querySelector("#mobile-menu")).display'), 'none');
   assert.equal(await evaluate('document.querySelector("#top").textContent.match(/senior at Bilkent University/gi).length'), 1);
   assert.equal(await evaluate('document.querySelectorAll("#top a[href=\\"http://ciceklab.cs.bilkent.edu.tr\\"]").length'), 0);
   assert.equal(await evaluate('document.querySelector("#research a[href=\\"http://ciceklab.cs.bilkent.edu.tr\\"]").target'), '_blank');
   assert.equal(await evaluate('document.querySelectorAll("a[href=\\"http://ciceklab.cs.bilkent.edu.tr\\"]").length'), 1);
-  assert.equal(await evaluate('document.querySelector("#research ul > li:first-child").textContent'), 'Currently working on RNA–protein interaction prediction.');
-  assert.equal(await evaluate('document.querySelectorAll("#research ul > li").length'), 4);
-  assert.ok(await evaluate(`(() => {
-    const items = document.querySelectorAll('#research ul > li');
-    const first = getComputedStyle(items[0]);
-    const second = getComputedStyle(items[1]);
-    return first.fontWeight === second.fontWeight && first.fontSize === second.fontSize && first.color === second.color;
-  })()`), 'Current work uses the same styling as the other research bullets');
+  assert.equal(await evaluate('document.querySelectorAll("#research ul > li").length'), 0);
+  assert.equal(await evaluate('document.querySelectorAll("#research article").length'), 1);
+  assert.equal(await evaluate('document.querySelectorAll("#research a[href*=\\"scholar.google.com\\"]").length'), 0);
+  for (const section of ['#top', '#contact']) {
+    assert.equal(await evaluate(`document.querySelector('${section} a[href*="scholar.google.com"]').href`), 'https://scholar.google.com/citations?user=9JXLLIQAAAAJ&hl=en');
+  }
+  assert.equal(await evaluate('document.querySelector("#research article a").href'), 'https://doi.org/10.64898/2026.11.04.764286');
+  assert.ok(await evaluate('document.querySelector("#research article").textContent.includes("RECOMB 2027 · Accepted")'));
+  assert.ok(await evaluate('document.querySelectorAll("#research article a").length === 1 && document.querySelector("#research article a").textContent.includes("Preprint")'));
+  assert.equal(await evaluate('document.querySelector("#research article strong").textContent'), 'E. İ. Esendemir');
+  assert.ok(await evaluate('document.querySelector("#research article").textContent.includes("I adapted and retrained five published methods")'));
   assert.equal(await evaluate('document.querySelectorAll("#top h1 .u-mark, #contact h2 .u-mark").length'), 0);
   assert.ok(await evaluate(`(() => {
     const cards = [...document.querySelectorAll('#projects article[data-project-size=full]')].map(el => el.getBoundingClientRect());
@@ -191,6 +198,13 @@ try {
     })()`));
     assert.equal(await evaluate('document.querySelectorAll("#duck, [data-duck]").length'), 0);
     assert.ok(await evaluate('document.documentElement.scrollWidth <= innerWidth'), 'No mobile horizontal overflow');
+    assert.deepEqual(await evaluate(`[...document.querySelectorAll('header .tap, #theme-toggle, #top .tap, #contact .tap, #projects .tap')].filter(el => el.getBoundingClientRect().height < 44).map(el => el.textContent.trim())`), [], 'Touch targets are at least 44px tall');
+    assert.ok(await evaluate(`[...document.querySelectorAll('#education dd')].every(el => el.scrollWidth <= el.clientWidth + 1 && el.getClientRects().length === 1 && el.offsetHeight < 40)`), 'Education facts stay on one line');
+    await click('#mobile-menu summary');
+    assert.equal(await evaluate('[...document.querySelectorAll("#mobile-menu a")].filter(a => a.getBoundingClientRect().height >= 44).length'), 6);
+    await click('#mobile-menu a[href="#education"]');
+    assert.equal(await evaluate('document.querySelector("#mobile-menu").open'), false);
+    assert.equal(await evaluate('location.hash'), '#education');
   }
   await evaluate('document.querySelector("#research").scrollIntoView()');
   await delay(100);

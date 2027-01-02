@@ -7,7 +7,7 @@
   --bg-elev: #ffffff;
   --ink: #171716;
   --ink-soft: #55554f;
-  --ink-faint: #8a8a82;
+  --ink-faint: #6b6b64;
   --line: #e6e5e0;
   --accent: #171716;
   --accent-soft: #ecece9;
@@ -24,7 +24,7 @@
   --bg-elev: #161615;
   --ink: #f1f0eb;
   --ink-soft: #b3b1a8;
-  --ink-faint: #76746c;
+  --ink-faint: #918f86;
   --line: #262624;
   --accent: #f1f0eb;
   --accent-soft: #24241f;
@@ -122,6 +122,18 @@ a { color: inherit; }
   text-decoration-color: var(--line);
   text-underline-offset: 0.2em;
   transition: text-decoration-color 0.2s;
+}
+/* 44px-tall tap areas that leave the visible text size unchanged */
+.tap {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+}
+.tap-inline { position: relative; }
+.tap-inline::after {
+  content: '';
+  position: absolute;
+  inset: -0.85rem -0.5rem;
 }
 .link:hover { text-decoration-color: var(--lavender); }
 

@@ -3,12 +3,13 @@ export const profile = {
   shortName: 'E. İrem Esendemir',
   tagline: 'Computer Science senior at Bilkent University',
   intro:
-    'Most recently a software engineering intern at Microsoft on the Citus team, with earlier work in NLP at ASELSAN and in computational biology at CICEKLAB.',
+    'Undergraduate researcher in computational biology at CICEKLAB. Most recently a software engineering intern at Microsoft on the Citus team, with earlier work in NLP at ASELSAN.',
   location: 'Ankara, Türkiye',
   email: 'iremesendemir48@gmail.com',
   links: {
     github: 'https://github.com/iremesendemir',
     linkedin: 'https://www.linkedin.com/in/emine-irem-esendemir/',
+    scholar: 'https://scholar.google.com/citations?user=9JXLLIQAAAAJ&hl=en',
   },
   photo: '/images/irem.jpg',
   photoAlt: 'İrem Esendemir in Hallstatt, Austria',
@@ -98,6 +99,19 @@ export const research = {
   tags: ['PyTorch', 'Protein LMs', 'Bioinformatics'],
 };
 
+export const publications = [
+  {
+    title: 'RPI-Zero: Zero-shot RNA-Protein Interaction Prediction',
+    url: 'https://doi.org/10.64898/2026.11.04.764286',
+    venue: 'RECOMB 2027',
+    status: 'Accepted',
+    authors: ['K. Eren', 'E. İ. Esendemir', 'S. Shukueian-tabrizi', 'H. Hashemi-aghdam', 'A. E. Cicek'],
+    me: 'E. İ. Esendemir',
+    linkLabel: 'Preprint',
+    contribution: 'I adapted and retrained five published methods on a benchmark of 2.1 million examples, and evaluated generalization to unseen RNAs, proteins, and pairs.',
+  },
+];
+
 export type Project = {
   name: string;
   subtitle: string;
@@ -121,6 +135,7 @@ export const projects: Project[] = [
     description:
       'A pull request intelligence layer that combines deterministic change-impact analysis with repository history and AI-assisted review, so reviewers can see what changed, what may be affected, and where attention matters most.',
     highlights: [
+      'Won three awards at Ankara Startup Summit; currently in pilot at an airline and a bank.',
       'Change impact made explicit: trace directly changed and potentially affected entities through a deterministic analysis layer.',
       'Risk signals from repository history: churn, bug frequency, and co-change patterns.',
       'AI review grounded in structured analysis rather than the diff alone; the final decision stays with the reviewer.',
@@ -215,7 +230,7 @@ export const education: Education[] = [
     period: 'Sep 2022 – Jun 2027 (expected)',
     location: 'Ankara',
     facts: [
-      { label: 'CGPA', value: '3.84 / 4.00' },
+      { label: 'CGPA', value: '3.84/4.00' },
       { label: 'Rank', value: '12 / 257' },
       { label: 'Standing', value: 'Top 5%' },
     ],
@@ -231,6 +246,7 @@ export const education: Education[] = [
 ];
 
 export const awards = [
+  { title: 'PRISM – three awards', by: 'Ankara Startup Summit', year: '2026' },
   { title: 'HUPROG Algorithm Competition – 6th place', by: 'Hacettepe University ACM', year: '2026' },
   { title: 'Spring Boot Development Camp', by: 'Commencis, Istanbul · 8-week backend program', year: '2025' },
   { title: 'Algorithm Competition Summer Camp', by: 'inzva, Istanbul · competitive programming in C++', year: '2024' },

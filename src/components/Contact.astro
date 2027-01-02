@@ -9,10 +9,11 @@ import { profile } from '../data/profile';
       Get in touch.
     </h2>
     <p class="mt-4 text-ink-soft max-w-xl">Email is the fastest way to reach me. Open to internships, new-grad roles, and research conversations.</p>
-    <div class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 text-base">
-      <a href={`mailto:${profile.email}`} class="link">{profile.email}</a>
-      <a href={profile.links.github} target="_blank" rel="noopener" class="link text-ink-soft">GitHub ↗</a>
-      <a href={profile.links.linkedin} target="_blank" rel="noopener" class="link text-ink-soft">LinkedIn ↗</a>
+    <div class="mt-6 flex flex-wrap items-center gap-x-6 text-base">
+      <a href={`mailto:${profile.email}`} class="link tap">{profile.email}</a>
+      <a href={profile.links.github} target="_blank" rel="noopener" class="link tap text-ink-soft">GitHub ↗</a>
+      <a href={profile.links.linkedin} target="_blank" rel="noopener" class="link tap text-ink-soft">LinkedIn ↗</a>
+      <a href={profile.links.scholar} target="_blank" rel="noopener" class="link tap text-ink-soft">Google Scholar ↗</a>
     </div>
   </div>
 </section>

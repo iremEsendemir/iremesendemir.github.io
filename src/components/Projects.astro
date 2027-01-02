@@ -22,12 +22,9 @@ const smallProjects = projects.filter((p) => p.compact);
               </div>
               {p.sketch && <Sketch kind={p.sketch} class="w-24 sm:w-28 shrink-0 hidden sm:block" />}
             </div>
-            <div class="mt-5 flex flex-wrap gap-1.5">
-              {p.stack.map((t) => <span class="tag">{t}</span>)}
-            </div>
             {p.links && (
-              <div class="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-sm">
-                {p.links.map((l) => <a href={l.href} target="_blank" rel="noopener" class="link text-ink-soft" aria-label={l.label === 'GitHub' ? `${p.name} on GitHub` : undefined}>{l.label} ↗</a>)}
+              <div class="mt-3 flex flex-wrap gap-x-5 text-sm">
+                {p.links.map((l) => <a href={l.href} target="_blank" rel="noopener" class="link tap text-ink-soft" aria-label={l.label === 'GitHub' ? `${p.name} on GitHub` : undefined}>{l.label} ↗</a>)}
               </div>
             )}
           </header>
@@ -54,14 +51,9 @@ const smallProjects = projects.filter((p) => p.compact);
           {p.icon && <ProjectIcon kind={p.icon} />}
         </div>
         <p class="mt-3 text-sm leading-relaxed text-ink-soft">{p.description}</p>
-        {p.stack.length > 0 && (
-          <div class="mt-4 flex flex-wrap gap-1.5">
-            {p.stack.map((t) => <span class="tag">{t}</span>)}
-          </div>
-        )}
         {p.links && (
-          <div class="mt-4 flex flex-wrap gap-4 text-sm">
-            {p.links.map((l) => <a href={l.href} target="_blank" rel="noopener" class="link text-ink-soft" aria-label={`${p.name} on GitHub`}>{l.label} ↗</a>)}
+          <div class="mt-1 -mb-2 flex flex-wrap gap-x-4 text-sm">
+            {p.links.map((l) => <a href={l.href} target="_blank" rel="noopener" class="link tap text-ink-soft" aria-label={`${p.name} on GitHub`}>{l.label} ↗</a>)}
           </div>
         )}
       </article>

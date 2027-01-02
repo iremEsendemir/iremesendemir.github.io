@@ -12,15 +12,21 @@ const nav = [
 
 <header class="sticky top-0 z-40 bg-bg border-b border-line/70">
   <div class="mx-auto max-w-5xl px-5 sm:px-8 h-14 flex items-center justify-between gap-4">
-    <a href="#top" class="font-display text-lg tracking-tight">{profile.shortName}</a>
-    <nav class="hidden md:flex items-center gap-6 text-sm text-ink-soft">
+    <a href="#top" class="tap font-display text-lg tracking-tight">{profile.shortName}</a>
+    <nav aria-label="Main" class="hidden md:flex items-center gap-6 text-sm text-ink-soft">
       {nav.map((n) => <a href={n.href} class="hover:text-ink transition-colors">{n.label}</a>)}
     </nav>
     <div class="flex items-center gap-2">
+    <details id="mobile-menu" class="md:hidden">
+      <summary class="tap px-3 text-sm text-ink-soft cursor-pointer">Menu</summary>
+      <nav aria-label="Mobile" class="absolute inset-x-0 top-full bg-bg border-b border-line px-5 sm:px-8 py-2">
+        {nav.map((n) => <a href={n.href} class="flex items-center min-h-11 text-ink-soft hover:text-ink transition-colors">{n.label}</a>)}
+      </nav>
+    </details>
     <button
       id="theme-toggle"
       type="button"
-      class="grid place-items-center size-9 text-ink-soft border border-line rounded-full hover:border-ink hover:text-ink transition-colors"
+      class="grid place-items-center size-11 text-ink-soft border border-line rounded-full hover:border-ink hover:text-ink transition-colors"
       aria-label="Switch to dark theme"
       title="Switch to dark theme"
     >
@@ -37,12 +43,26 @@ const nav = [
 </header>
 
 <style>
+  summary { list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  details[open] > summary { color: var(--ink); }
   .theme-sun { display: none; }
   :global([data-theme='dark']) .theme-sun { display: block; }
   :global([data-theme='dark']) .theme-moon { display: none; }
 </style>
 
 <script>
+  const menu = document.getElementById('mobile-menu') as HTMLDetailsElement;
+  document.addEventListener('click', (e) => {
+    const t = e.target as HTMLElement;
+    if (menu.open && (!menu.contains(t) || t.closest('a'))) menu.open = false;
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape' || !menu.open) return;
+    menu.open = false;
+    menu.querySelector('summary')!.focus();
+  });
+
   const btn = document.getElementById('theme-toggle')!;
   const root = document.documentElement;
   const sync = () => {
